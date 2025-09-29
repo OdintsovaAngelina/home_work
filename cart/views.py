@@ -32,4 +32,14 @@ def delete_product_to_cart():
         response.set_cookie(key= 'list_products', value= cookies)
         
         return response
-        
+
+def conclusion_product_to_terminal():
+    if flask.request.method == 'GET':
+       
+       sum_product = flask.request.form.get(key= "conclusion")
+       cookies = flask.request.cookies.get(key= "list_products").replace(f"|{sum_product}|", '')
+       response= flask.make_response(flask.redirect('/cart'))
+       response.set_cookie(key= 'sum_products', value= cookies)
+    print(sum_product)
+
+    return response
